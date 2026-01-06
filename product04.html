@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>端材アロマチップ｜購入ページ</title>
+  <link rel="stylesheet" href="style02.css">
+</head>
+<body>
+
+<div class="container">
+
+  <!-- メインビジュアル -->
+  <div class="hero">
+    <img src="images/blackcheryy.jpg" alt="端材アロマチップ">
+  </div>
+
+  <!-- 商品情報 -->
+  <div class="product">
+    <h1>端材アロマチップ（ブラックチェリー）</h1>
+    <p class="subtitle">ほんのり甘く華やか。</p>
+  <!-- 香り一覧 -->
+  <section class="scent-list">
+    <p id="message" class="cart-message"></p>
+
+
+    <div class="scent-item">
+      <img src="images/lavender.jpg" alt="">
+      <h3>ブラックチェリー × ラベンダー</h3>
+      <p>甘さと落ち着きが混ざる、夜向きの香り</p>
+      <button class="buyBtn">カートに入れる</button>
+
+    </div>
+
+    <div class="scent-item">
+      <img src="images/eucalyptus.jpg" alt="">
+      <h3>ブラックチェリー × ユーカリ</h3>
+      <p>甘さの中にキレがある、印象に残る香り</p>
+      <button class="buyBtn">カートに入れる</button>
+
+    </div>
+
+    <div class="scent-item">
+      <img src="images/remongrass.jpg" alt="">
+      <h3>ブラックチェリー × レモングラス</h3>
+      <p>都会的で軽やかな、センスのある香り</p>
+      <button class="buyBtn">カートに入れる</button>
+
+    </div>
+
+    <div class="scent-item">
+      <img src="images/rose.jpg" alt="">
+      <h3>ブラックチェリー × ローズ</h3>
+      <p>フェミニンで少し大胆な、特別感のある香り</p>
+      <button class="buyBtn">カートに入れる</button>
+
+    </div>
+
+    <div class="scent-item">
+      <img src="images/sweetorange.jpg" alt="">
+      <h3>ブラックチェリー × スイートオレンジ</h3>
+      <p>デザートみたいに心がほどける香り</p>
+      <button class="buyBtn">カートに入れる</button>
+
+    </div>
+
+    <div class="scent-item">
+      <img src="images/teatree.jpg" alt="">
+      <h3>ブラックチェリー × ティートゥリー</h3>
+      <p>個性が際立つ、甘すぎない大人の香り</p>
+     <button class="buyBtn">カートに入れる</button>
+
+    </div>
+
+  </section>
+
+</div>
+</body>
+</html>
+
+</body>
+<script>
+const buttons = document.querySelectorAll(".buyBtn");
+const message = document.getElementById("message");
+
+buttons.forEach(btn => {
+  btn.addEventListener("click", () => {
+    message.textContent = "✓ カートに追加しました";
+    message.classList.add("show");
+
+    // 2秒後に消す（任意）
+    setTimeout(() => {
+      message.textContent = "";
+      message.classList.remove("show");
+    }, 2000);
+  });
+});
+</script>
+
+</html>

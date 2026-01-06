@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="description" content="">
+<meta name="viewport" content="width=device-width">
+<title>AroHaz</title>
+<link rel="stylesheet" media="all" href="css/style.css">
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/1.8.0/jquery.min.js"></script>
+<script src="js/script.js"></script>
+</head>
+
+<body id="top">
+<header id="header">
+	<div id="headerWrap">
+		<h1><img src="images/AroHza logo.png" width="200" height="130" alt="logo"></h1>
+		<nav id="mainnav">
+			<p id="menuWrap"><a id="menu"><span id="menuBtn"></span></a></p>
+			<div class="panel">
+				<ul>
+					<li><a href="#top">TOP</a></li>
+					<li><a href="#sec01">ABOUT</a></li>
+					<li><a href="#sec03">MANUAL</a></li>
+					<li><a href="#sec02">PRODUCT</a></li>
+				</ul>
+			</div>
+		</nav>
+	</div>
+</header>
+
+<div id="sec04_02">
+		<p><img src="images/hazaikara.png" width="500" height="350" alt=""></p>
+	</div>
+
+
+<!-- ABOUT -->
+<section id="sec01">
+    <header>
+        <h2><span>ABOUT</span></h2>
+    </header>
+
+    <div class="about-grid">
+        <div class="about-img top-left">
+            <img src="images/hazai.jpg" width="726" height="350" alt="left image">
+        </div>
+
+        <div class="about-text">
+            <p>建築や木工の現場では、木を使う過程で「端材」と呼ばれる余白が生まれます。
+
+日本では、その量は年間およそ750万トンにも及び、多くが役目を終えたものとして扱われています。
+
+役目を終えたはずの端材に、
+あなたが選ぶ香りを重ねる。
+世界に一つだけの、自分だけの端材アロマチップ。
+木のぬくもりと香りが、
+暮らしに静かな余白をつくります。
+
+当ブランドは、大学生が作った試作品ブランドです。購入はできません。</p>
+        </div>
+
+        <div class="about-img bottom-right">
+            <img src="images/aromamain.png" width="500" height="400" alt="right image">
+        </div>
+    </div>
+</section>
+<!-- // ABOUT -->
+ 
+<!-- HOW TO USE --> 
+<section id="sec03" class="howto">
+    <header>
+        <h2><span>HOW TO USE</span></h2>
+    </header>
+
+    <!-- SELECT SCENT -->
+<section class="select-scent">
+  <h3 class="howto-title">0. 自分だけの香りをつくる</h3>
+
+  <div class="scent-select">
+    <div class="select-box">
+      <p class="label">① ベースの香り（端材）</p>
+      <select id="woodSelect">
+        <option value="">選択してください</option>
+        <option value="ヒノキ">ヒノキ</option>
+        <option value="スギ">スギ</option>
+        <option value="ナラ">ナラ</option>
+        <option value="ブラックチェリー">ブラックチェリー</option>
+      </select>
+    </div>
+
+    <div class="select-box">
+      <p class="label">② 仕上げの香り（アロマオイル）</p>
+      <select id="oilSelect">
+        <option value="">選択してください</option>
+        <option value="スイートオレンジ">スイートオレンジ</option>
+        <option value="ラベンダー">ラベンダー</option>
+        <option value="レモングラス">レモングラス</option>
+        <option value="ローズ">ローズ</option>
+        <option value="ユーカリ">ユーカリ</option>
+        <option value="ティートゥリー">ティートゥリー</option>
+      </select>
+    </div>
+  </div>
+
+  <div id="scentResult" class="scent-result">
+    <p class="result-title"></p>
+    <p class="result-text"></p>
+  </div>
+</section>
+<!-- // SELECT SCENT -->
+
+<script>
+const scentTexts = {
+   "ヒノキ×スイートオレンジ": "朝日が差し込む和の縁側みたいな、やさしく明るい香り",
+  "ヒノキ×ラベンダー": "深呼吸したくなる、静かな森の夜の香り",
+  "ヒノキ×レモングラス": "雨上がりの森を歩くような、すっきり爽快な香り",
+  "ヒノキ×ローズ": "凛とした木の中に、ほのかに色気が宿る香り",
+  "ヒノキ×ユーカリ": "頭がクリアになる、空気まで整うような香り",
+  "ヒノキ×ティートゥリー": "自然に守られている感じの、クリーンで力強い香り",
+
+  "スギ×スイートオレンジ": "木の家で飲む温かいお茶みたいな、ほっとする香り",
+  "スギ×ラベンダー": "心がほどける、昔の記憶を思い出す香り",
+  "スギ×レモングラス": "自然体でいたい日にちょうどいい、軽やかな香り",
+  "スギ×ローズ": "素朴な木肌に花を一輪添えたような香り",
+  "スギ×ユーカリ": "山の空気を胸いっぱい吸い込むような香り",
+  "スギ×ティートゥリー": "何も足さない、正直でまっすぐな香り",
+
+  "ナラ×スイートオレンジ": "落ち着いた甘さが広がる、大人の余裕を感じる香り",
+  "ナラ×ラベンダー": "静かな夜に寄り添う、深く穏やかな香り",
+  "ナラ×レモングラス": "重さと爽やかさが共存する、知的な香り",
+  "ナラ×ローズ": "クラシックで色気のある、記憶に残る香り",
+  "ナラ×ユーカリ": "森の奥で風が抜けるような、芯のある香り",
+  "ナラ×ティートゥリー": "無駄を削ぎ落とした、静かな強さの香り",
+
+  "ブラックチェリー×スイートオレンジ": "デザートみたいに心がほどける香り",
+  "ブラックチェリー×ラベンダー": "甘さと落ち着きが混ざる、夜向きの香り",
+  "ブラックチェリー×レモングラス": "都会的で軽やかな、センスのある香り",
+  "ブラックチェリー×ローズ": "フェミニンで少し大胆な、特別感のある香り",
+  "ブラックチェリー×ユーカリ": "甘さの中にキレがある、印象に残る香り",
+  "ブラックチェリー×ティートゥリー": "個性が際立つ、甘すぎない大人の香り"
+  // 👉 他の組み合わせもここに追加
+};
+
+const woodSelect = document.getElementById("woodSelect");
+const oilSelect = document.getElementById("oilSelect");
+const resultTitle = document.querySelector(".result-title");
+const resultText = document.querySelector(".result-text");
+
+function updateScent() {
+  const wood = woodSelect.value;
+  const oil = oilSelect.value;
+
+  if (wood && oil) {
+    const key = `${wood}×${oil}`;
+    resultTitle.textContent = key;
+    resultText.textContent = scentTexts[key] || "自然がやさしく重なり合う香り";
+  }
+}
+
+woodSelect.addEventListener("change", updateScent);
+oilSelect.addEventListener("change", updateScent);
+</script>
+
+
+    <div class="inner">
+        <ul class="col3">
+            <li>
+                <p class="img"><img src="images/hinokihand.jpg" width="170" height="106" alt=""></p>
+                <h3 class="howto-title">① 開けて取り出す</h3>
+                <p>袋を開けて、アロマチップをお好きな器やディフューザーに入れます。</p>
+            </li>
+            <li>
+                <p class="img"><img src="images/hinokikaori.jpg" width="170" height="106" alt=""></p>
+                <h3 class="howto-title">② 香りをひらく</h3>
+                <p>チップを軽くゆすったり混ぜて、木の香りをふわっと立たせます。</p>
+            </li>
+            <li>
+                <p class="img"><img src="images/aromamin2.jpg" width="170" height="106" alt=""></p>
+                <h3 class="howto-title">③ 置いて楽しむ</h3>
+                <p>お部屋に置いて香りを楽しみます。香りが弱くなったら、オイルを数滴足してください。</p>
+            </li>
+        </ul>
+    </div>
+</section>
+<!-- // HOW TO USE -->
+
+<!-- PRODUCT --> 
+<section id="sec02" class="product">
+    <header>
+        <h2>PRODUCT<br><span class="subtitle">
+まずはベースの木から選ぶ
+</span></h2>
+<p class="product-copy">
+世界に一つだけの、自分だけの端材アロマチップは、<br>
+木の香りを選ぶところから始まります。
+</p>
+
+</p>
+
+    </header>
+    <div class="inner">
+        <ul class="col4">
+            <li>
+                <p class="img"><img src="images/hinoki.jpg" width="170" height="106" alt="hinoki"></p>
+                <h3 class="product-title">ヒノキ</h3>
+                <p class="product-desc">香りづくりのベースになる木。<br>清々しく上品な香りが広がるヒノキは、どんなアロマとも相性がいい万能タイプ。</p>
+                <a href="product01.html" class="btn">この木を選ぶ</a>
+
+            </li>
+            <li>
+                <p class="img"><img src="images/sugi.jpg" width="170" height="106" alt="sugi"></p>
+                <h3 class="product-title">スギ</h3>
+                <p class="product-desc">香りづくりのベースになる木。<br>やわらかくほんのり甘いスギの香りは、気持ちをほどき、穏やかな時間をつくります。</p>
+                <a href="product02.html" class="btn">この木を選ぶ</a>
+            </li>
+            <li>
+                <p class="img"><img src="images/nara.jpg" width="170" height="106" alt="nara"></p>
+                <h3 class="product-title">ナラ</h3>
+                <p class="product-desc">香りづくりのベースになる木。<br>重厚感のあるウッディなナラは、香りに深みと落ち着きを与えます。</p>
+                <a href="product03.html" class="btn">この木を選ぶ</a>
+            </li>
+            <li>
+                <p class="img"><img src="images/blackcheryy.jpg" width="170" height="106" alt="blackcheryy"></p>
+                <h3 class="product-title">ブラックチェリー</h3>
+                <p class="product-desc">香りづくりのベースになる木。<br>ほんのり甘く華やかなブラックチェリーは香りにやさしい余韻を残します。</p>
+                <a href="product04.html" class="btn">この木を選ぶ</a>
+            </li>
+        </ul>
+    </div>
+</section>

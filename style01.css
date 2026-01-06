@@ -1,0 +1,79 @@
+body {
+  margin: 0;
+  font-family: "Hiragino Mincho ProN", "Yu Mincho", serif;
+  background: #f6f4ef;
+  color: #333;
+}
+
+.container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 40px 20px;
+}
+
+/* メインビジュアル */
+.hero img {
+  width: 100%;
+  border-radius: 12px;
+  margin-bottom: 30px;
+}
+
+/* 商品情報 */
+.product h1 {
+  font-size: 26px;
+  margin-bottom: 8px;
+}
+
+.subtitle {
+  color: #777;
+  margin-bottom: 40px;
+}
+
+/* 香り一覧 */
+.scent-list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+}
+
+.scent-item {
+  text-align: center;
+}
+
+.scent-item img {
+  width: 100%;
+  max-width: 120px;
+  margin-bottom: 12px;
+}
+
+.scent-item h3 {
+  font-size: 15px;
+  margin-bottom: 6px;
+}
+
+.scent-item p {
+  font-size: 13px;
+  line-height: 1.6;
+  margin-bottom: 12px;
+  color: #555;
+}
+
+.scent-item button {
+  padding: 8px 14px;
+  background: #d8c9a3;
+  border: none;
+  border-radius: 20px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.scent-item button:hover {
+  background: #c6b48c;
+}
+
+/* スマホ */
+@media screen and (max-width: 768px) {
+  .scent-list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
